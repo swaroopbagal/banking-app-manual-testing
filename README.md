@@ -55,3 +55,6 @@ Swaroop Bagal · MCA Graduate · C-DAC Certified
 GitHub: https://github.com/swaroopbagal
 LinkedIn: https://www.linkedin.com/in/swaroop-bagal/
 Email: swaroopbagal06@gmail.com
+
+## Continuous integration
+GitHub Actions runs the pytest smoke suite on pushes and pull requests to main. Check the Actions tab for the latest run result.
