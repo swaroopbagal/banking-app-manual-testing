@@ -1,19 +1,16 @@
-Test Case ID,Requirement,Module,Title,Preconditions,Test Steps,Test Data,Expected Result,Priority,Type,Execution Status
-TC-LOGIN-001,REQ-LOGIN-01,Login,Login with valid credentials,Active dummy user exists,"Open login; enter valid username and password; select Login",Valid dummy credentials,User is authenticated and dashboard opens,High,Positive,Not Run
-TC-LOGIN-002,REQ-LOGIN-01,Login,Reject invalid password,Login page open,"Enter valid username; enter incorrect password; select Login",Dummy username and wrong password,Login is rejected and no session is created,High,Negative,Not Run
-TC-LOGIN-003,REQ-LOGIN-01,Login,Validate blank fields,Login page open,"Leave username and password blank; select Login",Blank values,Required-field validation appears and login is not submitted,High,Negative,Not Run
-TC-LOGIN-004,REQ-LOGIN-02,Login,Mask password input,Login page open,"Enter a dummy password and observe field",Dummy password,Password is masked by default,Medium,UI,Not Run
-TC-LOGIN-005,REQ-LOGIN-03,Login,Logout current user,User is logged in,"Select Logout; then try browser Back",N/A,Session ends and protected pages require authentication,High,Functional,Not Run
-TC-DASH-001,REQ-DASH-01,Dashboard,Display account summary,User logged in with dummy account,"Open dashboard and review account summary",Dummy account,Only permitted signed-in account details are displayed,High,Functional,Not Run
-TC-DASH-002,REQ-DASH-02,Dashboard,Display balance format,User logged in,"Check displayed balance currency and decimals",Configured dummy balance,Balance follows configured currency and numeric format,Medium,UI,Not Run
-TC-BEN-001,REQ-BEN-01,Beneficiary,Add valid beneficiary,User logged in and form available,"Open Add Beneficiary; enter valid dummy details; submit",Approved dummy beneficiary details,Beneficiary is saved and appears in list,High,Positive,Not Run
-TC-BEN-002,REQ-BEN-01,Beneficiary,Validate mandatory fields,User logged in,"Leave mandatory fields blank and submit",Blank required fields,Validation appears and beneficiary is not created,High,Negative,Not Run
-TC-BEN-003,REQ-BEN-02,Beneficiary,Reject invalid account number format,User logged in,"Enter invalid account format; complete other fields; submit",Invalid-format dummy value,Validation appears and beneficiary is not saved,High,Negative,Not Run
-TC-TRF-001,REQ-TRF-01,Transfer,Transfer valid amount,Active beneficiary and sufficient dummy balance,"Select beneficiary; enter allowed amount; review; confirm",Valid amount within configured limits,Transfer completes once and confirmation/reference is shown,Critical,Positive,Not Run
-TC-TRF-002,REQ-TRF-02,Transfer,Block amount above balance,User logged in and beneficiary exists,"Enter amount greater than available dummy balance and submit",Amount above balance,Transfer is blocked and balance remains unchanged,Critical,Negative,Not Run
-TC-TRF-003,REQ-TRF-03,Transfer,Reject zero and negative amounts,User logged in and beneficiary exists,"Submit amount 0; repeat with negative amount",0 and negative dummy values,Invalid amounts are rejected and no transaction is created,High,Boundary,Not Run
-TC-TRF-004,REQ-TRF-04,Transfer,Verify review details,User logged in and beneficiary exists,"Enter transfer details and review before confirmation",Dummy beneficiary and amount,Review screen accurately shows beneficiary and amount,High,Functional,Not Run
-TC-TRF-005,REQ-TRF-05,Transfer,Verify confirmation and balance update,Test transfer can be performed,"Record balance; complete transfer; inspect confirmation and balance",Valid dummy transfer,One reference is generated and balance updates per requirements,Critical,Functional,Not Run
-TC-HIST-001,REQ-HIST-01,History,Show completed transfer,Completed dummy transfer exists,"Open Transaction History and locate transfer",Known dummy transaction,Matching date amount status and reference are displayed,High,Functional,Not Run
-TC-HIST-002,REQ-HIST-02,History,Filter by date range,Transactions exist on different dates,"Select date range and apply filter",Configured test dates,Only transactions in selected range appear,Medium,Functional,Not Run
-TC-SESSION-001,REQ-SESSION-01,Session,Expire inactive session,Timeout requirement is known,"Remain inactive for configured timeout; attempt protected action",No interaction during timeout,Re-authentication is required and protected data is not exposed,High,Security,Not Run
+Test Case ID,Module,Scenario,Preconditions,Test Data,Steps,Expected Result,Priority,Execution Status
+TC-001,Login,Login with valid credentials,User logged out,testuser / Password123!,Open login; enter valid credentials; submit,Dashboard is displayed,High,Not Run
+TC-002,Login,Login with invalid credentials,User logged out,wrong / wrong,Enter invalid credentials; submit,Error message is displayed and user remains logged out,High,Not Run
+TC-003,Login,Required field validation,User logged out,Blank username and password,Submit empty login form,Required field validation is shown,Medium,Not Run
+TC-004,Dashboard,Access dashboard without login,User logged out,None,Open /dashboard directly,User is redirected to login,High,Not Run
+TC-005,Dashboard,Verify account balance,User logged in,Demo account,Open dashboard,Masked account and current balance are displayed,High,Not Run
+TC-006,Beneficiary,Add beneficiary with valid details,User logged in,Demo Payee / 1234567890,Open Beneficiaries; enter details; submit,Beneficiary is added and displayed,High,Not Run
+TC-007,Beneficiary,Reject invalid account length,User logged in,123,Submit beneficiary details,Validation message is displayed,High,Not Run
+TC-008,Beneficiary,Prevent duplicate beneficiary,User logged in,Same account twice,Add same beneficiary twice,Duplicate is rejected,Medium,Not Run
+TC-009,Transfer,Transfer valid amount,User logged in,100.00 / 1234567890,Submit transfer,Success message and transaction record are displayed,High,Not Run
+TC-010,Transfer,Reject amount greater than balance,User logged in,999999.00,Submit transfer,Insufficient balance message; balance unchanged,High,Not Run
+TC-011,Transfer,Reject zero amount,User logged in,0,Submit transfer,Validation prevents transfer,High,Not Run
+TC-012,Transfer,Reject negative amount,User logged in,-10,Submit transfer,Validation prevents transfer,High,Not Run
+TC-013,History,View transaction history,User logged in,One successful transfer,Open History,Transfer appears with date and masked account,Medium,Not Run
+TC-014,Session,Logout successfully,User logged in,None,Click Logout,Session ends and login page is displayed,High,Not Run
+TC-015,Security,Protected page after logout,User just logged out,None,Open /dashboard,User is redirected to login,High,Not Run
