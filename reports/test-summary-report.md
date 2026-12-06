@@ -1,31 +1,20 @@
 # Test Summary Report
 
 ## Project
-Banking Application – Manual Testing (portfolio demonstration)
-
-## Objective
-Summarize scope, execution outcome, defects, risks, and release recommendation after a test cycle.
+QA Demo Bank — Manual QA and Automation Practice
 
 ## Scope
-Login/logout, dashboard, beneficiary management, fund transfer, transaction history, and session timeout.
+Login, dashboard, beneficiary management, fund transfer, transaction history and logout.
 
 ## Current status
-**Documentation prepared; execution not performed.** All 16 detailed test cases are marked Not Run. Therefore, no pass rate, defect leakage metric, or release recommendation is available.
+- Test design: 15 cases prepared.
+- Traceability: mapped to six sample requirements.
+- Automated smoke suite: 8 pytest tests provided.
+- Manual execution: pending.
+- Verified defects: none recorded.
 
-## Complete after actual execution
-- Build and environment:
-- Execution period:
-- Total / Passed / Failed / Blocked / Not Run:
-- Defects by severity:
-- Retesting completed:
-- Outstanding risks:
-- Evidence location:
+## Risks and limitations
+Local educational simulation only. It has no database, real bank integration, OTP or production-grade security. In-memory records reset when the server stops.
 
-## Exit assessment
-Do not provide a Go/No-Go recommendation until agreed tests are executed, critical defects are reviewed, and acceptance criteria are assessed.
-
-## QA sign-off
-- Tester:
-- Reviewer:
-- Date:
-- Decision:
+## Release recommendation
+No release decision is made by this portfolio starter. Complete manual execution, attach evidence, assess defects and update this report before making a test exit recommendation.
